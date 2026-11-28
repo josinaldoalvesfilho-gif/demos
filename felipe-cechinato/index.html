@@ -112,7 +112,7 @@ nav .pill:hover{background:var(--paper)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:900px){.badge{left:auto;right:16px;bottom:16px;width:96px;height:96px}}
 /* faixa (referência C) */
-.strip{overflow:hidden;padding:22px 0}
+.strip{border-block:1px solid var(--line);overflow:hidden;padding:22px 0}
 .strip .track{display:flex;width:max-content;animation:mq 40s linear infinite}
 .strip span{font-size:clamp(1.5rem,3.2vw,2.6rem);text-transform:uppercase;font-weight:500;letter-spacing:-.01em;white-space:nowrap;padding-right:80px}
 
@@ -141,21 +141,20 @@ nav .pill:hover{background:var(--paper)}
 @media(max-width:520px){.fronts{gap:12px}.front h3{font-size:1.35rem;margin-top:12px}.front p{font-size:.85rem}}
 
 /* faixa cinematográfica + manifesto */
-.cinema{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
-.cinema .pic{border-radius:4px;overflow:hidden;aspect-ratio:3/2;max-width:640px;justify-self:end;width:100%}
-.cinema .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease)}
-.cinema .pic.in img{transform:none}
-#manifesto{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.1;max-width:20ch}
+.cinema{padding:0;height:min(92vh,860px);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.cinema img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.cinema::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(17,17,17,.92) 10%,rgba(17,17,17,.25) 60%,rgba(17,17,17,.5))}
+.cinema .wrap{position:relative;z-index:2;padding-bottom:clamp(48px,8vw,96px)}
+#manifesto{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;font-size:clamp(1.8rem,4vw,3.6rem);line-height:1.1;max-width:24ch}
 #manifesto .w{opacity:.18;transition:opacity .6s}
 #manifesto .w.on{opacity:1}
 .sign{margin-top:32px}
-@media(max-width:900px){.cinema{grid-template-columns:1fr}.cinema .pic{justify-self:stretch;max-width:none}}
 /* produções em destaque (C) */
 .filters{display:flex;gap:10px;flex-wrap:wrap}
 .filters button{font:inherit;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;background:none;color:var(--muted);border:1px solid var(--line);padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .35s var(--ease)}
 .filters button.on,.filters button:hover{color:var(--black);background:var(--paper);border-color:var(--paper)}
 .reel{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-flow:dense}
-.film{grid-column:span 3;position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--ink);isolation:isolate}
+.film{grid-column:span 4;position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--ink);isolation:isolate}
 .film.wide{grid-column:span 8;aspect-ratio:auto;min-height:100%}
 .film.hide{display:none}
 .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
@@ -167,7 +166,7 @@ nav .pill:hover{background:var(--paper)}
 .film .top{position:absolute;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;z-index:2;color:rgba(242,239,233,.8)}
 .film .play{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;border-radius:50%;border:1px solid rgba(242,239,233,.7);display:grid;place-items:center;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:all .5s var(--ease);backdrop-filter:blur(6px)}
 .film:hover .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
-@media(max-width:1000px){.film,.film.wide{grid-column:span 6;aspect-ratio:3/4}}
+@media(max-width:900px){.film,.film.wide{grid-column:span 6;aspect-ratio:3/4}}
 @media(max-width:560px){.film,.film.wide{grid-column:span 12}}
 
 /* processo */
@@ -284,24 +283,24 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- frentes com foto (C) -->
 <section id="frentes"><div class="wrap">
   <div class="head">
-    <div><h2 class="rv">O que eu filmo</h2></div>
+    <div><h2 class="rv">O que eu <em>filmo</em></h2></div>
   </div>
   <div class="fronts" id="fronts"></div>
 </div></section>
 
 <!-- faixa cinematográfica + manifesto -->
-<section id="cinema"><div class="wrap cinema">
-  <div>
+<section class="cinema" id="cinema">
+  <img src="img/bts-set.jpg" alt="Felipe no set, câmera e luz preparadas" id="cinema-img">
+  <div class="wrap">
     <p id="manifesto">Autoridade não se improvisa. Ela é construída em cada detalhe, inclusive na forma como você se apresenta. Toda história merece ser bem contada.</p>
     <div class="sign label">Felipe Cechinato</div>
   </div>
-  <div class="pic rv"><img src="img/bts-set.jpg" alt="Felipe no set, câmera e luz preparadas" loading="lazy"></div>
-</div></section>
+</section>
 
 <!-- produções em destaque (C) -->
 <section id="producoes"><div class="wrap">
   <div class="head">
-    <div><h2 class="rv">Produções em destaque</h2></div>
+    <div><h2 class="rv">Produções em <em>destaque</em></h2></div>
     <div class="filters rv" id="filters"></div>
   </div>
   <div class="reel" id="reel"></div>
@@ -351,7 +350,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </form>
 </div></section>
 <footer><div class="wrap">
-  <span>São Paulo, SP e região</span>
   <div class="social">
     <a href="https://www.instagram.com/bycechinato/" target="_blank" rel="noopener" aria-label="Instagram">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -377,12 +375,13 @@ const D = {
   producoes: [
     {cat:"Moda",titulo:"If they stare, give them a reason",cliente:"@manii_acessorios",img:"img/if-they-stare.jpg",link:"https://www.instagram.com/p/DagvS7ztsJC/"},
     {cat:"Saúde",titulo:"Editorial Dra. Bruna",cliente:"@dra.brunabduch",img:"img/dra-bruna.jpg",link:"https://www.instagram.com/p/Da78xh0NE1q/"},
-    {cat:"Moda",titulo:"Être soi, avec style",cliente:"@jessikaguidoni",img:"img/etre-soi.jpg",pos:"50% 18%",link:"https://www.instagram.com/p/DePQm-eN6Zc/"},
+    {cat:"Marcas",titulo:"Santo Antônio do Pinhal",cliente:"Turismo e hospedagem",img:"img/santo-antonio.jpg",wide:true,link:"https://www.instagram.com/p/DeepmubNrqH/"},
+    {cat:"Moda",titulo:"Être soi, avec style",cliente:"@jessikaguidoni",img:"img/etre-soi.jpg",pos:"50% 18%",wide:true,link:"https://www.instagram.com/p/DePQm-eN6Zc/"},
     {cat:"Saúde",titulo:"Saúde do idoso",cliente:"@neuropsicologajayanneramos",img:"img/neuropsico.jpg",link:"https://www.instagram.com/p/DaeHYfhN0km/"},
     {cat:"Eventos",titulo:"Reviver o grande dia",cliente:"Casamento",img:"img/casamento.jpg",link:"https://www.instagram.com/p/Dd7Qqczhzqj/"},
     {cat:"Moda",titulo:"Simply iconic",cliente:"@estudiovibraoficial",img:"img/simply-iconic.jpg",link:"https://www.instagram.com/p/DexaQWuNL5W/"},
     {cat:"Moda",titulo:"Ensaio de luz",cliente:"@estudiovibraoficial",img:"img/editorial-luz.jpg",link:"https://www.instagram.com/p/DfX9j34NaGZ/"},
-    {cat:"Marcas",titulo:"The Creative Mind",cliente:"Filme autoral",img:"img/creative-hand.jpg",link:"https://www.instagram.com/p/DfvI6TJtt2n/"}
+    {cat:"Marcas",titulo:"The Creative Mind",cliente:"Filme autoral",img:"img/creative-hand.jpg",wide:true,link:"https://www.instagram.com/p/DfvI6TJtt2n/"}
   ],
   passos: [
     ["Briefing","Uma conversa para entender sua marca, seu público e o objetivo do vídeo."],
@@ -422,6 +421,7 @@ function onScroll(){
   $("#nav").classList.toggle("solid",scrollY>40);
   const r=man.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(r.height+innerHeight*.3)));
   const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle("on",i<n));
+  const c=$("#cinema").getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight){$("#cinema-img").style.transform=`translateY(${(c.top/innerHeight)*-6}%)`;}
 }
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
