@@ -284,7 +284,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- frentes com foto (C) -->
 <section id="frentes"><div class="wrap">
   <div class="head">
-    <div><span class="kicker rv">serviços.</span><h2 class="rv">O que eu filmo</h2></div>
+    <div><h2 class="rv">O que eu filmo</h2></div>
   </div>
   <div class="fronts" id="fronts"></div>
 </div></section>
@@ -292,7 +292,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- faixa cinematográfica + manifesto -->
 <section id="cinema" style="padding-top:0"><div class="wrap cinema">
   <div>
-    <span class="kicker">manifesto.</span>
     <p id="manifesto">Autoridade não se improvisa. Ela é construída em cada detalhe, inclusive na forma como você se apresenta. Toda história merece ser bem contada.</p>
     <div class="sign label">Felipe Cechinato</div>
   </div>
@@ -302,7 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- produções em destaque (C) -->
 <section id="producoes"><div class="wrap">
   <div class="head">
-    <div><span class="kicker rv">produções.</span><h2 class="rv">Produções em destaque</h2></div>
+    <div><h2 class="rv">Produções em destaque</h2></div>
     <div class="filters rv" id="filters"></div>
   </div>
   <div class="reel" id="reel"></div>
@@ -311,7 +310,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- processo -->
 <section id="processo" style="padding-top:0"><div class="wrap">
   <div class="head">
-    <div><span class="kicker rv">processo.</span><h2 class="rv">Do briefing <em>à estreia</em></h2></div>
+    <div><h2 class="rv">Do briefing <em>à estreia</em></h2></div>
   </div>
   <div class="steps" id="steps"><div class="progress"></div></div>
 </div></section>
@@ -323,7 +322,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     <img class="b" src="img/creative-mind.jpg" alt="The Creative Mind">
   </div>
   <div>
-    <span class="kicker rv">sobre.</span>
     <h2 class="rv">Imagem é o primeiro <em>argumento</em> de venda.</h2>
     <p class="rv">Muita gente faz um trabalho excelente e não consegue mostrar isso. Meu papel é traduzir o valor do que você entrega em imagem: luz, enquadramento, roteiro e edição a serviço da sua marca.</p>
     <blockquote class="rv">“Por trás de alguns segundos de vídeo existe muita coisa acontecendo.”</blockquote>
@@ -337,7 +335,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <!-- contato -->
 <section id="contato" class="contact"><div class="wrap">
-  <span class="kicker">contato.</span>
   <h2>Vamos filmar a <em>sua</em> história?</h2>
   <form id="form">
     <div class="field"><label class="label" for="f-nome">Seu nome</label><input id="f-nome" name="nome" required autocomplete="name"></div>
@@ -402,7 +399,7 @@ const ig=u=>`https://www.instagram.com/${u.replace("@","")}/`;
 
 const st=D.strip.map(t=>`<span>${t}</span>`).join(""); $("#strip").innerHTML=st+st;
 $("#trust").innerHTML=D.trust.map(c=>`<a href="${ig(c)}" target="_blank" rel="noopener">${c}</a>`).join("");
-$("#fronts").innerHTML=D.frentes.map((f,i)=>`<article class="front rv" style="transition-delay:${i*.1}s"><div class="pic"><img src="${f[2]}" alt="${f[0]}" loading="lazy"></div><span class="mono">0${i+1}</span><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join("");
+$("#fronts").innerHTML=D.frentes.map((f,i)=>`<article class="front rv" style="transition-delay:${i*.1}s"><div class="pic"><img src="${f[2]}" alt="${f[0]}" loading="lazy"></div><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join("");
 
 const cats=["Todos",...new Set(D.producoes.map(t=>t.cat))];
 $("#filters").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}" data-cat="${c}">${c}</button>`).join("");
@@ -410,9 +407,8 @@ $("#reel").innerHTML=D.producoes.map((t,i)=>`
   <a class="film rv ${t.wide?"wide":""}" data-play data-cat="${t.cat}" href="${t.link}" target="_blank" rel="noopener" style="transition-delay:${(i%3)*.08}s">
     <img src="${t.img}" alt="${t.titulo}" loading="lazy"${t.pos?` style="object-position:${t.pos}"`:""}>
     <div class="shade"></div>
-    <div class="top mono"><span>${String(i+1).padStart(2,"0")} / ${String(D.producoes.length).padStart(2,"0")}</span><span>● REEL</span></div>
     <div class="play" aria-hidden="true">▶</div>
-    <div class="info"><span class="label">${t.cat}</span><h3>${t.titulo}</h3><small>${t.cliente}</small></div>
+    <div class="info"><h3>${t.titulo}</h3><small>${t.cliente}</small></div>
   </a>`).join("");
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   $$("#filters button").forEach(x=>x.classList.toggle("on",x===b));
