@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marsovi | Fotografia de moda</title>
+<meta name="description" content="Marsovi, fotografia de moda, editorial e campanha em São Paulo por Marcus Vinicius.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0e0d; --coal:#1a1816; --cream:#efe8de; --paper:#f7f3ed; --clay:#b4532d; --clay-2:#c9683f;
+  --muted:#6d655d; --muted-d:rgba(239,232,222,.66);
+  --sans:"Archivo",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gap:clamp(88px,11vw,150px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--clay);color:#fff}
+.wrap{width:min(1280px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(2.6rem,7vw,6.2rem)}
+h2 em,h1 em,h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--clay)}
+p{text-wrap:pretty}
+.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:46ch;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:15px 26px;border-radius:999px;transition:transform .5s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-clay{background:var(--clay);color:#fff}
+.btn-clay:hover{background:var(--clay-2)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(8px)}
+.demo{position:fixed;left:16px;bottom:16px;z-index:95;display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);font-size:.72rem;font-weight:500;padding:8px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.demo i{width:7px;height:7px;border-radius:50%;background:var(--clay);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:90;padding:22px 0;transition:background .4s,padding .4s;color:#fff}
+header.solid{background:rgba(15,14,13,.82);backdrop-filter:blur(14px);padding:14px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:-.04em}
+.logo em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--clay-2);letter-spacing:0}
+nav{display:flex;gap:30px;font-size:.92rem;font-weight:500}
+nav a{opacity:.82;transition:opacity .3s}nav a:hover{opacity:1}
+header .btn{padding:11px 20px;font-size:.88rem}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;background:var(--ink);color:#fff;overflow:hidden}
+.hero-img{position:absolute;inset:0;background:url(img/rabanne-pb.jpg) center 28%/cover;transform:scale(1.12);animation:settle 2.6s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.45) 0%,rgba(15,14,13,0) 22%,rgba(15,14,13,0) 42%,rgba(15,14,13,.55) 70%,rgba(15,14,13,.96) 100%)}
+.hero-word{position:absolute;left:0;right:0;bottom:clamp(150px,19vh,200px);z-index:2;text-align:center;font-weight:900;text-transform:uppercase;font-size:clamp(4.2rem,19.2vw,19.5rem);line-height:.8;letter-spacing:-.06em;white-space:nowrap;mix-blend-mode:screen;color:#fff}
+.hero-word span{display:inline-block;transform:translateY(105%);opacity:0;animation:up 1.3s var(--ease) forwards}
+@keyframes up{to{transform:none;opacity:1}}
+.hero-foot{position:absolute;left:0;right:0;bottom:clamp(72px,9vh,88px);z-index:3}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.hero-foot p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:30ch;line-height:1.35;opacity:0;animation:fade 1s .9s var(--ease) forwards}
+.hero-foot p em{font-family:var(--serif);font-style:italic;color:var(--clay-2);font-size:1.12em}
+.hero-foot .acts{display:flex;gap:12px;opacity:0;animation:fade 1s 1.1s var(--ease) forwards}
+@media(max-width:700px){.hero-word{bottom:236px}.hero-foot{bottom:72px}.hero-foot .wrap{gap:18px}.stats{gap:26px}.stats b{font-size:2rem}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* intro (ref 3) */
+.intro{padding:var(--gap) 0}
+.intro .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.intro .txt{display:grid;gap:28px}
+.intro .pics{position:relative;aspect-ratio:1/1.08}
+.intro .pics img{position:absolute;object-fit:cover;border-radius:4px}
+.intro .p1{right:0;top:0;width:72%;height:86%}
+.intro .p2{left:0;bottom:0;width:44%;height:48%;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.stats{display:flex;gap:44px;flex-wrap:wrap}
+.stats b{display:block;font-weight:900;font-size:2.4rem;letter-spacing:-.04em;line-height:1}
+.stats span{font-size:.92rem;color:var(--muted)}
+@media(max-width:860px){.intro .wrap{grid-template-columns:1fr}}
+
+/* trabalhos (ref 3 the edit) */
+.edit{padding:0 0 var(--gap)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.head p{max-width:38ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;overflow:hidden;border-radius:4px;background:#ddd}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.card:hover img{transform:scale(1.05)}
+.card figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;font-weight:600;font-size:.98rem}
+.card figcaption span{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--muted);font-size:1.05rem}
+figure.card{background:none}
+figure.card .ph{overflow:hidden;border-radius:4px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+/* faixa (ref 3 a little out of line) */
+.band{background:var(--ink);color:var(--cream);overflow:hidden}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;align-items:stretch}
+.band .txt{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:var(--gap) clamp(0px,4vw,60px) var(--gap) 0}
+.band h2 em{color:var(--clay-2)}
+.band p{color:var(--muted-d)}
+.band .img{position:relative;margin-right:calc((100vw - min(1280px,100vw - 32px))/-2)}
+.band .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.band .img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,rgba(15,14,13,.7) 14%,rgba(15,14,13,0) 42%)}
+@media(max-width:860px){.band .wrap{grid-template-columns:1fr}.band .img{margin:0 -16px;height:520px}.band .img::before{background:linear-gradient(180deg,var(--ink) 0%,rgba(15,14,13,0) 35%)}.band .txt{padding:var(--gap) 0 40px}}
+
+/* marcas (ref 4) */
+.brands{padding:var(--gap) 0;text-align:center}
+.brands h2{margin-bottom:22px}
+.brands .lead{margin:0 auto 56px;color:var(--muted)}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;max-width:1100px;margin:0 auto}
+.names li{list-style:none;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(1.6rem,3.6vw,3.1rem);line-height:1.1;color:var(--ink);transition:color .3s}
+.names li:nth-child(even){font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--clay)}
+.names li:hover{color:var(--clay)}
+.names li:nth-child(even):hover{color:var(--ink)}
+
+/* servicos */
+.serv{padding:0 0 var(--gap)}
+.serv .list{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.s{background:var(--paper);border-radius:6px;padding:30px 26px 32px;display:grid;gap:14px;align-content:start;transition:transform .6s var(--ease),background .3s}
+.s:hover{transform:translateY(-4px);background:#fff}
+.s h3{font-size:1.6rem;line-height:1}
+.s h3 em{display:block}
+.s p{color:var(--muted);font-size:.97rem}
+@media(max-width:1000px){.serv .list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.serv .list{grid-template-columns:1fr}}
+
+/* sobre */
+.about{background:var(--paper);padding:var(--gap) 0}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.about .ph{border-radius:4px;overflow:hidden}
+.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.about .txt{display:grid;gap:24px}
+.about .txt p{color:#3d3833;max-width:52ch}
+.about .more{display:inline-flex;gap:10px;align-items:center;font-weight:600;color:var(--clay)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* contato (ref 3 good things) */
+.contact{background:var(--clay);color:#fff;padding:var(--gap) 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.contact h2 em{color:var(--ink)}
+.contact .txt{display:grid;gap:24px}
+.contact .txt p{opacity:.9}
+form{background:var(--ink);border-radius:8px;padding:clamp(26px,3.4vw,40px);display:grid;gap:16px;color:var(--cream)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font-size:.88rem;font-weight:500;color:var(--muted-d)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--cream);background:#24211e;border:0;border-radius:6px;padding:14px 16px;outline:none;transition:box-shadow .3s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--clay-2)}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-content:center;border:0;cursor:pointer;margin-top:6px;font-family:inherit}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:var(--muted-d);padding:48px 0 96px;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+footer .logo{color:var(--cream);justify-self:start}
+footer p{text-align:center;max-width:44ch;text-wrap:balance}
+.social{justify-self:end;display:flex;gap:12px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#24211e;color:var(--cream);transition:background .3s}
+.social a:hover{background:var(--clay)}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr;justify-items:center}footer .logo,.social{justify-self:center}}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero-word span,.hero-foot p,.hero-foot .acts{opacity:1;transform:none}.hero-img{transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><i></i>Versão de demonstração</div>
+
+<header id="top"><div class="wrap">
+  <a href="#" class="logo">Marsovi</a>
+  <nav><a href="#trabalhos">Trabalhos</a><a href="#marcas">Marcas</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a></nav>
+  <a href="#contato" class="btn btn-clay">Pedir orçamento</a>
+</div></header>
+
+<section class="hero">
+  <div class="hero-img" role="img" aria-label="Campanha Paco Rabanne em preto e branco"></div>
+  <div class="hero-word" aria-label="Marsovi"></div>
+  <div class="hero-foot"><div class="wrap">
+    <p>Fotografia de moda e campanha em São Paulo, com <em>luz e atitude</em>.</p>
+    <div class="acts"><a href="#trabalhos" class="btn btn-ghost">Ver trabalhos</a><a href="#contato" class="btn btn-clay">Fazer orçamento</a></div>
+  </div></div>
+</section>
+
+<section class="intro"><div class="wrap">
+  <div class="txt rv">
+    <h2>Sem fórmula, <em>só olhar.</em></h2>
+    <p class="lead">Cada ensaio começa pela pessoa na frente da lente. Luz marcada, pele de verdade e um preto e branco que parece revista, para marcas, agências e modelos que querem imagem com personalidade.</p>
+    <div class="stats">
+      <div><b>227</b><span>ensaios no ar</span></div>
+      <div><b>6 mil</b><span>seguidores</span></div>
+      <div><b>10+</b><span>marcas</span></div>
+    </div>
+  </div>
+  <div class="pics rv d1">
+    <img class="p1" src="img/rio-ambar.jpg" alt="Editorial em tons de âmbar com o Morro Dois Irmãos ao fundo">
+    <img class="p2" src="img/retrato-bob.jpg" alt="Retrato em preto e branco de modelo com cabelo curto">
+  </div>
+</div></section>
+
+<section class="edit" id="trabalhos"><div class="wrap">
+  <div class="head rv">
+    <h2>Portfólio <em>recente</em></h2>
+    <p>Uma seleção de campanhas, editoriais e books feitos em estúdio e em locação.</p>
+  </div>
+  <div class="grid">
+    <figure class="card rv"><div class="ph"><img src="img/calvin-klein.jpg" alt="Modelo com camiseta e cueca Calvin Klein"></div><figcaption>Calvin Klein <span>campanha</span></figcaption></figure>
+    <figure class="card rv d1"><div class="ph"><img src="img/retrato-correntes.jpg" alt="Retrato masculino com correntes"></div><figcaption>Joias e correntes <span>editorial</span></figcaption></figure>
+    <figure class="card rv d2"><div class="ph"><img src="img/grupo-pb.jpg" alt="Grupo de modelos em preto e branco"></div><figcaption>Coletivo <span>editorial</span></figcaption></figure>
+    <figure class="card rv"><div class="ph"><img src="img/rabanne-dourado.jpg" alt="Modelo com perfume Lady Million em luz dourada"></div><figcaption>Paco Rabanne <span>fragrância</span></figcaption></figure>
+    <figure class="card rv d1"><div class="ph"><img src="img/vestido-preto.jpg" alt="Modelo de vestido preto em estúdio claro"></div><figcaption>Silhueta <span>moda</span></figcaption></figure>
+    <figure class="card rv d2"><div class="ph"><img src="img/retrato-loira.jpg" alt="Retrato em preto e branco de modelo loira"></div><figcaption>Rosto <span>book</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="txt rv">
+    <h2>Um pouco <em>fora da linha.</em></h2>
+    <p class="lead">Contraste forte, grão de filme e sombra no lugar certo. O preto e branco da Marsovi é a assinatura que as marcas reconhecem de longe, e cada imagem é tratada uma a uma até ficar pronta para a página da revista.</p>
+    <div><a href="#contato" class="btn btn-clay">Quero esse olhar</a></div>
+  </div>
+  <div class="img"><img src="img/retrato-barba.jpg" alt="Retrato masculino em preto e branco com jaqueta jeans"></div>
+</div></section>
+
+<section class="brands" id="marcas"><div class="wrap">
+  <h2 class="rv">Quem já <em>confiou</em></h2>
+  <p class="lead rv">Marcas, revistas e veículos que já tiveram imagens assinadas pela Marsovi.</p>
+  <ul class="names rv">
+    <li>Calvin Klein</li><li>Paco Rabanne</li><li>Lewis</li><li>The Fashionisto</li>
+    <li>Billboard Brasil</li><li>Desire Homme</li><li>MMSCENE</li><li>Victor Mag</li>
+    <li>Yellow Mag</li><li>VTeen</li><li>GShow</li><li>Quem Acontece</li>
+  </ul>
+</div></section>
+
+<section class="serv" id="servicos"><div class="wrap">
+  <div class="head rv">
+    <h2>O que <em>eu fotografo</em></h2>
+    <p>Do book de quem está começando à campanha de marca grande, com direção em cada clique.</p>
+  </div>
+  <div class="list">
+    <article class="s rv"><h3>Book <em>de modelo</em></h3><p>Polaroids, retratos e fotos de corpo para agências, com direção de pose do começo ao fim.</p></article>
+    <article class="s rv d1"><h3>Editorial <em>de moda</em></h3><p>Ensaios autorais para revistas e marcas, do conceito à entrega das imagens tratadas.</p></article>
+    <article class="s rv d2"><h3>Campanha <em>de marca</em></h3><p>Fotos de produto e lifestyle para lançamentos, redes sociais, site e pontos de venda.</p></article>
+    <article class="s rv"><h3>Beleza <em>e fragrância</em></h3><p>Close de pele, maquiagem, joias e perfume, com luz pensada para cada textura.</p></article>
+  </div>
+</div></section>
+
+<section class="about" id="sobre"><div class="wrap">
+  <div class="ph rv"><img src="img/marcus-retrato.jpg" alt="Marcus Vinicius com câmera e flash em um festival"></div>
+  <div class="txt rv d1">
+    <h2>Marcus <em>Vinicius</em></h2>
+    <p>Sou fotógrafo em São Paulo e a Marsovi é onde guardo meu trabalho de moda. Gosto de gente, de luz dura e de ensaio com energia, e isso vem do treino, das viagens e dos festivais que também fotografo.</p>
+    <p>Trabalho com modelos, agências e marcas que querem imagem forte e direção clara, do primeiro briefing até a última foto entregue.</p>
+    <a class="more" href="https://www.instagram.com/fotomarsovi/" target="_blank" rel="noopener">Veja também a cobertura de esportes e festivais <span>→</span></a>
+  </div>
+</div></section>
+
+<section class="contact" id="contato"><div class="wrap">
+  <div class="txt rv">
+    <h2>Boas imagens <em>começam aqui.</em></h2>
+    <p class="lead">Conte o que você precisa e a data que tem em mente. A mensagem vai pronta para o meu WhatsApp e eu respondo com a proposta.</p>
+  </div>
+  <form id="f" class="rv d1">
+    <div class="row">
+      <label>Seu nome<input name="nome" required autocomplete="name"></label>
+      <label>Marca ou agência<input name="empresa" autocomplete="organization"></label>
+    </div>
+    <div class="row">
+      <label>Tipo de trabalho<select name="tipo"><option>Book de modelo</option><option>Editorial de moda</option><option>Campanha de marca</option><option>Beleza e fragrância</option><option>Outro</option></select></label>
+      <label>Data prevista<input name="data" type="date"></label>
+    </div>
+    <label>Sobre o projeto<textarea name="msg" placeholder="Conceito, locação, quantidade de fotos"></textarea></label>
+    <button class="btn btn-clay" type="submit">Enviar pelo WhatsApp <span>→</span></button>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <a href="#" class="logo">Marsovi</a>
+  <p>Fotografia de moda, editorial e campanha em São Paulo por Marcus Vinicius.</p>
+  <div class="social">
+    <a href="https://www.instagram.com/marsovi_/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a id="wa" href="#contato" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm4.6 10.4c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.3-.6-2.4-1.5-3.1-2.8-.1-.2 0-.4.1-.5l.5-.6.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.2 2.8 1.2 1.7 2.8 3 4.7 3.6.5.2 1 .3 1.6.2.7-.1 1.5-.6 1.8-1.3.1-.3.1-.7 0-1-.1-.1-.3-.1-.5-.2z"/></svg>
+    </a>
+  </div>
+</div></footer>
+
+<script>
+const CLIENTE={
+  whatsapp:"", /* número com DDI e DDD, ex.: 5511999999999. Enquanto vazio, abre o direct do Instagram. */
+  instagram:"marsovi_"
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hw=$(".hero-word");[..."MARSOVI"].forEach((c,i)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=(.15+i*.07)+"s";hw.appendChild(s)});
+const head=$("#top");addEventListener("scroll",()=>head.classList.toggle("solid",scrollY>60),{passive:true});
+const hi=$(".hero-img");addEventListener("scroll",()=>{if(scrollY<innerHeight)hi.style.translate=`0 ${scrollY*.25}px`},{passive:true});
+const destino=t=>CLIENTE.whatsapp?`https://wa.me/${CLIENTE.whatsapp}?text=${encodeURIComponent(t)}`:`https://ig.me/m/${CLIENTE.instagram}`;
+$("#wa").href=destino("Olá, Marcus! Vim pelo site da Marsovi.");
+$("#f").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const data=d.data?new Date(d.data+"T12:00").toLocaleDateString("pt-BR"):"a combinar";
+  const linhas=[`Olá, Marcus! Vim pelo site da Marsovi.`,`Nome: ${d.nome}`];
+  if(d.empresa)linhas.push(`Marca ou agência: ${d.empresa}`);
+  linhas.push(`Trabalho: ${d.tipo}`,`Data: ${data}`);if(d.msg)linhas.push(`Projeto: ${d.msg}`);
+  window.open(destino(linhas.join("\n")),"_blank");});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");io.unobserve(en.target)}),{threshold:.15});
+$$(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
