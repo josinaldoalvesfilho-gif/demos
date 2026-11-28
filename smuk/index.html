@@ -143,24 +143,35 @@ section{padding-block:var(--gap)}
 @media(max-width:860px){.question .wrap{grid-template-columns:1fr}}
 
 /* talentos */
-.talent{padding-block:calc(var(--gap) * .7)}
-.talent .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.talent h3{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;max-width:36rem}
-.talent h3 em{color:var(--gold)}
-.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.btn.ghost:hover{background:var(--navy);color:var(--cream)}
+.talent{padding-block:calc(var(--gap) * .6) var(--gap)}
+.banner{position:relative;background:var(--white);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;min-height:250px;box-shadow:0 18px 50px rgba(18,28,61,.07)}
+.banner-text{position:relative;z-index:2;padding:clamp(30px,4vw,52px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+.banner h3{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.12;max-width:30rem}
+.banner h3 em{color:var(--gold)}
+.banner-photo{position:relative}
+.banner-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.banner-photo::after{content:"";position:absolute;inset:0 0 0 -2px;background:linear-gradient(90deg,#fffdf9 0%,rgba(255,253,249,.75) 18%,rgba(255,253,249,.3) 38%,rgba(255,253,249,0) 60%)}
+.btn.ghost{background:var(--navy);color:var(--cream)}
+.btn.ghost:hover{background:var(--gold);color:var(--navy)}
+@media(max-width:700px){.banner{grid-template-columns:1fr}.banner-photo{height:260px;order:-1}.banner-photo::after{background:linear-gradient(0deg,#fffdf9 0%,rgba(255,253,249,0) 45%)}}
 
 /* contato */
-.contact{background:var(--navy);color:var(--cream)}
-.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
-.contact p{color:#c3c7da;margin-top:22px;max-width:28rem}
-form{background:var(--navy-2);border-radius:22px;padding:clamp(26px,4vw,40px);display:grid;gap:16px}
-label{display:grid;gap:6px;font-size:.88rem;color:#c3c7da}
-input,select,textarea{font:400 1rem var(--sans);color:var(--cream);background:#121c3d;border:0;border-radius:12px;padding:14px 16px;width:100%}
+.contact{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.contact .wrap{position:relative;z-index:2}
+.contact-box{max-width:560px;display:grid;gap:26px}
+.contact p{color:#c3c7da;max-width:28rem}
+.contact-photo{position:absolute;top:0;right:0;bottom:0;width:48vw}
+.contact-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.contact-photo::after{content:"";position:absolute;inset:0 0 0 -2px;background:linear-gradient(90deg,#121c3d 0%,rgba(18,28,61,.85) 18%,rgba(18,28,61,.45) 40%,rgba(18,28,61,.12) 62%,rgba(18,28,61,0) 78%)}
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:.85rem;color:#c3c7da}
+input,select,textarea{font:400 .98rem var(--sans);color:var(--cream);background:var(--navy-2);border:0;border-radius:12px;padding:13px 16px;width:100%}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c39a5b' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-textarea{resize:vertical;min-height:90px}
-form .btn{justify-content:center;border:0;cursor:pointer;margin-top:6px}
-@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+textarea{resize:vertical;min-height:84px}
+form .btn{justify-self:start;border:0;cursor:pointer;margin-top:4px}
+@media(max-width:860px){.contact-photo{position:relative;width:auto;height:340px;margin:calc(-1 * var(--gap)) calc(-1 * max(20px,env(safe-area-inset-right,0px))) 30px calc(-1 * max(20px,env(safe-area-inset-left,0px)))}.contact-photo::after{background:linear-gradient(0deg,#121c3d 0%,rgba(18,28,61,0) 55%)}.contact{padding-top:0}.contact-wrap-photo{display:block}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
 
 /* footer */
 footer{background:#0c1430;color:#9da2bb;padding-block:44px 100px;font-size:.92rem}
@@ -284,33 +295,41 @@ footer .logo{color:var(--cream);font-size:1.7rem}
   </section>
 
   <div class="talent">
-    <div class="wrap rv">
-      <h3>Procurando uma nova <em>oportunidade?</em> Veja as vagas abertas no LinkedIn.</h3>
-      <a class="btn ghost" href="https://www.linkedin.com/company/smuk-consultoriadho/" target="_blank" rel="noopener">Ver vagas</a>
+    <div class="wrap">
+      <div class="banner rv">
+        <div class="banner-text">
+          <h3>Procurando uma nova <em>oportunidade?</em> Veja as vagas abertas no LinkedIn.</h3>
+          <a class="btn ghost" href="https://www.linkedin.com/company/smuk-consultoriadho/" target="_blank" rel="noopener">Ver vagas</a>
+        </div>
+        <div class="banner-photo"><img src="img/blazer-frente.jpg" alt="Nathalia Smuk de blazer branco"></div>
+      </div>
     </div>
   </div>
 
   <section id="contato" class="contact">
+    <div class="contact-photo"><img src="img/retrato-pb.jpg" alt="Retrato em preto e branco de Nathalia Smuk"></div>
     <div class="wrap">
-      <div class="rv">
+      <div class="contact-box rv">
         <h2>Vamos <em>conversar?</em></h2>
         <p>Conte o que a sua empresa precisa e a resposta chega direto no WhatsApp da Nathalia.</p>
+        <form id="form">
+          <div class="row">
+            <label for="f-nome">Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
+            <label for="f-empresa">Empresa<input id="f-empresa" name="empresa" autocomplete="organization"></label>
+          </div>
+          <label for="f-servico">Você precisa de
+            <select id="f-servico" name="servico">
+              <option>Recrutamento para uma vaga</option>
+              <option>Executive Search ou Hunting</option>
+              <option>Desenvolvimento de pessoas e lideranças</option>
+              <option>Estruturar o RH da empresa</option>
+              <option>Outro assunto</option>
+            </select>
+          </label>
+          <label for="f-msg">Mensagem<textarea id="f-msg" name="msg" placeholder="Ex.: preciso contratar um analista financeiro"></textarea></label>
+          <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+        </form>
       </div>
-      <form id="form" class="rv">
-        <label for="f-nome">Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
-        <label for="f-empresa">Empresa<input id="f-empresa" name="empresa" autocomplete="organization"></label>
-        <label for="f-servico">Você precisa de
-          <select id="f-servico" name="servico">
-            <option>Recrutamento para uma vaga</option>
-            <option>Executive Search ou Hunting</option>
-            <option>Desenvolvimento de pessoas e lideranças</option>
-            <option>Estruturar o RH da empresa</option>
-            <option>Outro assunto</option>
-          </select>
-        </label>
-        <label for="f-msg">Mensagem<textarea id="f-msg" name="msg" placeholder="Ex.: preciso contratar um analista financeiro"></textarea></label>
-        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-      </form>
     </div>
   </section>
 </main>
