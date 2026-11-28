@@ -8,12 +8,12 @@
 <meta name="description" content="Consultoria de Recrutamento Estratégico e Desenvolvimento Humano em São Paulo. Método CLARI, mais de 500 processos seletivos conduzidos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 <style>
 :root{
   --navy:#121c3d; --navy-2:#1b2852; --gold:#c39a5b; --gold-soft:#e3c99c;
   --cream:#f5efe6; --sand:#ebe2d4; --ink:#1a2140; --muted:#5f6278; --white:#fffdf9;
-  --serif:"Bodoni Moda",Didot,Georgia,serif; --sans:"Jost","Avenir Next",system-ui,sans-serif;
+  --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1);
   --gap:clamp(88px,11vw,150px);
   --wrap:1200px;
@@ -24,7 +24,8 @@ body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.7 var(--s
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--sans);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h1 em,h2 em,h3 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 h2{font-size:clamp(2.1rem,4.3vw,3.5rem);line-height:1.08}
 h2 em,h1 em{font-style:italic;color:var(--gold)}
 p{margin:0}
@@ -56,7 +57,8 @@ nav .btn{opacity:1;padding:11px 22px;font-size:.9rem}
 .hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;min-height:min(92vh,860px)}
 .hero-text{padding:150px 0 70px;display:flex;flex-direction:column;justify-content:center;gap:30px;padding-right:40px}
-.hero h1{font-size:clamp(2.7rem,5.2vw,4.7rem);line-height:1.04}
+.hero h1{font-size:clamp(2.7rem,5.4vw,4.9rem);line-height:1.02}
+.hero h1 em{font-size:1.06em}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .ln>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.14s}
@@ -72,7 +74,7 @@ nav .btn{opacity:1;padding:11px 22px;font-size:.9rem}
 .stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:34px 44px;background:var(--navy-2)}
 .stats .wrap{display:contents}
 .stat{display:flex;flex-direction:column;gap:2px}
-.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.4vw,3.4rem);line-height:1;color:var(--gold-soft)}
+.stat b{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;font-size:clamp(2.4rem,4.4vw,3.4rem);line-height:1;color:var(--gold-soft)}
 .stat span{font-size:.92rem;color:#b9bdd2}
 .stats-band{background:var(--navy-2)}
 .stats-band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:36px 42px}
@@ -109,8 +111,8 @@ section{padding-block:var(--gap)}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .step{background:var(--navy-2);border-radius:18px;padding:30px 24px 32px;display:flex;flex-direction:column;gap:14px;transition:transform .5s var(--ease),background .4s}
 .step:hover{transform:translateY(-6px);background:#22305e}
-.step .letter{font-family:var(--serif);font-size:4rem;line-height:.8;color:var(--gold)}
-.step h3{font-size:1.45rem}
+.step .letter{font-family:var(--serif);font-style:italic;font-size:4rem;line-height:.8;color:var(--gold)}
+.step h3{font-size:1.3rem}
 .step p{font-size:.95rem;color:#c3c7da;line-height:1.6}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}}
 @media(max-width:860px){.method-head{grid-template-columns:1fr}}
@@ -124,7 +126,7 @@ section{padding-block:var(--gap)}
 .service{background:var(--white);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;transition:transform .4s var(--ease),box-shadow .4s}
 .service:hover{transform:translateX(6px);box-shadow:0 10px 30px rgba(18,28,61,.08)}
 .service i{grid-row:span 2;font-style:normal;color:var(--gold);font-size:1rem;padding-top:6px}
-.service h3{font-size:1.3rem;line-height:1.2;color:var(--navy)}
+.service h3{font-size:1.15rem;line-height:1.2;color:var(--navy)}
 .service p{font-size:.95rem;color:var(--muted)}
 @media(max-width:860px){.services{grid-template-columns:1fr}.services-photo{position:relative;top:0;aspect-ratio:1/1}}
 
@@ -140,7 +142,7 @@ section{padding-block:var(--gap)}
 /* talentos */
 .talent{padding-block:calc(var(--gap) * .7)}
 .talent .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.talent h3{font-size:clamp(1.8rem,3.4vw,2.6rem);max-width:36rem}
+.talent h3{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;max-width:36rem}
 .talent h3 em{color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
 .btn.ghost:hover{background:var(--navy);color:var(--cream)}
@@ -192,7 +194,7 @@ footer .logo{color:var(--cream);font-size:1.7rem}
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1><span class="ln"><span>Pessoas</span></span><span class="ln"><span>no <em>centro.</em></span></span><span class="ln"><span>Resultados como consequência.</span></span></h1>
+        <h1><span class="ln"><span>Pessoas</span></span><span class="ln"><span>no <em>centro.</em></span></span><span class="ln"><span>Resultados como <em>consequência.</em></span></span></h1>
         <p class="lead">Recrutamento estratégico e desenvolvimento humano para empresas que estão crescendo e não podem errar na hora de contratar.</p>
         <div class="actions">
           <a class="btn wa" href="#" data-msg="Olá, Nathalia! Vim pelo site da SMUK e quero conversar sobre uma vaga.">
